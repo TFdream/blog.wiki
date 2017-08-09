@@ -67,6 +67,15 @@ Session就不用多说了，至于分布式Session实现方案 Java中通过Spri
 ```
 
 ## Token Auth
-JWT
 
+当客户端登录成功之后，给客户端返回一个token，服务器端控制该token的有效期，每次请求都带上该值，然后服务器端做验证。
+
+### Token Auth的优点
+Token机制相对于Cookie机制有如下好处:
+1. 支持跨域访问: Cookie是不允许垮域访问的，这一点对Token机制是不存在的，前提是传输的用户认证信息通过HTTP头传输.
+2. 更适用于移动应用: 当你的客户端是一个原生平台（iOS, Android等）时，Cookie是不被支持的（你需要通过Cookie容器进行处理），这时采用Token认证机制就会简单得多。
+3. CSRF:因为不再依赖于Cookie，所以你就不需要考虑对CSRF（跨站请求伪造）的防范。
+
+### JWT
+[JSON Web Tokens](https://jwt.io/)
 
