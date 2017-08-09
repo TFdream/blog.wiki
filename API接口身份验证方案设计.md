@@ -12,6 +12,10 @@ Authorization: Basic em1rOjEyMzQ1Ng==
 但由于有把用户名密码暴露给第三方客户端的风险，在生产环境下被使用的越来越少。因此，在开发对外开放的RESTful API时，尽量避免采用HTTP Basic Auth。
 
 ## Http Session
+Session就不用多说了，至于分布式Session实现方案 Java中通过Spring Session可以很方便的实现分布式Session管理。
+
+缺点：
+对移动端（Android、iOS）不够友好。
 
 ## app_id + app_secret签名
 逻辑如下：
