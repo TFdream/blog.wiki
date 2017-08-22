@@ -69,6 +69,8 @@ Session就不用多说了，至于分布式Session实现方案 Java中通过Spri
 ## Token Auth
 
 当客户端登录成功之后，给客户端返回一个token，服务器端控制该token的有效期，每次请求都带上该值，然后服务器端做验证。
+整体流程如下：
+![JWT](https://cdn.auth0.com/content/jwt/jwt-diagram.png)
 
 ### Token Auth的优点
 Token机制相对于Cookie机制有如下好处:
