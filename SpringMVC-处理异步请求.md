@@ -8,6 +8,7 @@ springmvc3.2之后支持异步请求，能够在controller中返回一个Callabl
 DeferredResult的执行过程和Callable差不多，唯一不同的时候，DeferredResult是由应用程序其他线程执行返回结果，而Callable是由TaskExecutor执行返回结果。
 
 ## 实战
+### 1. 依赖
 要使用Spring MVC的异步功能，你得先确保你用的是Servlet 3.0或以上的版本，pom.mxl配置：
 ```
     <dependency>
@@ -23,7 +24,9 @@ DeferredResult的执行过程和Callable差不多，唯一不同的时候，Defe
     </dependency>
 ```
 
-2. web.xml
+### 2. web.xml
+
+需要在web.xml加上servlet3.x的scheme库，如下：
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app
@@ -80,7 +83,7 @@ DeferredResult的执行过程和Callable差不多，唯一不同的时候，Defe
 </web-app>
 ```
 
-### 使用DefferedResult
+### 3. 使用DefferedResult
 
 ```
 package springmvc.tutorials.async.controller;
@@ -149,7 +152,7 @@ public class DemoController {
 
 ```
 
-### 利用Callable执行异步请求
+### 4. 利用Callable执行异步请求
 
 ```
 package springmvc.tutorials.async.controller;
@@ -208,7 +211,7 @@ public class FooController {
 
 ```
 
-### 使用WebAsyncTask包装Callable
+### 5. 使用WebAsyncTask包装Callable
 
 使用WebAsyncTask包装Callable，可以自定义客户端超时间，如下：
 ```
