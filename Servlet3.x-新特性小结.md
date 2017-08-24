@@ -163,23 +163,17 @@ java.lang.IllegalStateException: A filter or servlet of the current chain does n
 ```
 出现这种错误的原因是：
 Servlet 或者Filter 实现必须增加```<async-supported>true</async-supported>```，
-如果是通过注解配置的话，需要设置 ```asyncSupported = true```
+如果是通过注解配置的话，需要设置 ```asyncSupported = true```，如下：
 ```
 @WebServlet(urlPatterns = "/foo", asyncSupported = true)
 public class FooServlet extends HttpServlet {
 }
 ```
 
-```
-@WebFilter(urlPatterns = "/*", asyncSupported = true)
-public class DemoFilter  implements Filter {
-}
-```
-
 ### 二、注解配置
 Servlet 3.0及以上版本中，支持通过注解配置。
 
-1. @WebServlet
+#### 1. @WebServlet
 @WebServlet 用于将一个类声明为 Servlet，该注解将会在部署时被容器处理，容器将根据具体的属性配置将相应的类部署为 Servlet。该注解具有下表给出的一些常用属性（以下所有属性均为可选属性，但是 vlaue 或者 urlPatterns 通常是必需的，且二者不能共存，如果同时指定，通常是忽略 value 的取值）。
 
 用@WebServlet注解的类必须继承javax.servlet.http.HttpServlet。
@@ -246,7 +240,7 @@ public class FooServlet extends HttpServlet {
     </servlet-mapping>
 ```
 
-2. @WebInitParam
+#### 2. @WebInitParam
 该注解通常不单独使用，而是配合 @WebServlet 或者 @WebFilter 使用。它的作用是为 Servlet 或者过滤器指定初始化参数，这等价于 web.xml 中 <servlet> 和 <filter> 的 <init-param> 子标签。
 
 示例如下：
@@ -278,7 +272,7 @@ public class DemoFilter  implements Filter {
 
 ```
 
-3. @WebFilter
+#### 3. @WebFilter
 @WebFilter 用于将一个类声明为过滤器，该注解将会在部署时被容器处理，容器将根据具体的属性配置将相应的类部署为过滤器。该注解具有下表给出的一些常用属性 ( 以下所有属性均为可选属性，但是 value、urlPatterns、servletNames 三者必需至少包含一个，且 value 和 urlPatterns 不能共存，如果同时指定，通常忽略 value 的取值 )。
 
 示例如下：
@@ -331,7 +325,7 @@ public class DemoFilter  implements Filter {
     </filter-mapping>
 ```
 
-4. @WebListener
+#### 4. @WebListener
 注解WebListener用来注解一个监听者，以便获取web应用上下文中各种操作的事件。用@WebListener注解的类必须实现下列接口的一个：
 * javax.servlet.ServletContextListener
 * javax.servlet.ServletContextAttributeListener
@@ -358,8 +352,9 @@ public class SimpleListener implements ServletContextListener {
 </listener>
 ```
 
-5. @MultipartConfig
+#### 5. @MultipartConfig
 当应用在一个Servlet上，这个注解表明它期望的请求是mime/multipart类型。与servlet对应的HttpServletRequest对象必须要能够通过方法getParts和getPart来遍历不同的mime附件。javax.serlvet.annotation.MultipartConfig的location属性和<multipart-config>的<location>元素会被解析为绝对路径，并且默认值是javax.servlet.context.tempdir。如果指定了一个相对地址，它会相对于tempdir这个位置。绝对路径和相对路径的测试必须通过java.io.File.isAbsolute 来完成。
+
 
 ### 三、可插拔性
 为了给开发者提供更好的可插拔性和更少的配置，servlet 3.0规范引入了web模块化部署描述符片段（web fragment），一个web片段可以是一个web.xml的一部分或者全部，它可以被包含在一个库中或者框架jar文件里面META-INF目录中。WEB-INF/lib目录里面没有web-fragment.xml的普通旧jar也被认为是一个片段。在它里面的所有注解将根据下面第三小节定义的规则被处理。容器将选择和使用像如下定义的规则来做为配置。
