@@ -158,5 +158,25 @@ web.xml
 
 ```
 
+3. Tips
+使用Servlet 3.x 新特性时可能会出现
+```
+java.lang.IllegalStateException: A filter or servlet of the current chain does not support asynchronous operations.
+```
+出现这种错误的原因是：
+Servlet 或者Filter 实现必须增加```<async-supported>true</async-supported>```，
+如果是通过注解配置的话
+```
+@WebServlet(urlPatterns = "/foo", asyncSupported = true)
+public class FooServlet extends HttpServlet {
+}
+```
+
+```
+@WebFilter(urlPatterns = "/*", asyncSupported = true)
+public class DemoFilter  implements Filter {
+}
+```
+
 ## 源码
 [servlet3x-feature-demo](https://github.com/TiFG/springmvc-tutorials/tree/master/servlet3x-feature-demo)
