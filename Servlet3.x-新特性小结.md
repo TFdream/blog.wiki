@@ -1,7 +1,7 @@
 
 ## Servlet3.0 新特性
 Servlet3.0支持以下几个主要特性：
-* 异步Servlet
+* 异步请求
 * 注解配置
 * 可插拔性(pluggability)支持
 * ServletContext运行时动态部署
