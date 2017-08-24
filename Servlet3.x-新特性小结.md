@@ -16,7 +16,11 @@ Servlet3.0支持以下几个主要特性：
 ### 如何开启子线程
 1. 使用线程池
 ```
+/**
+ * @author Ricky Fung
+ */
 public class DemoServlet extends HttpServlet {
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
     private final AtomicInteger counter = new AtomicInteger(1);
     private ExecutorService pool = Executors.newFixedThreadPool(5);
 
@@ -27,8 +31,8 @@ public class DemoServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        int seq = counter.getAndIncrement();
-        System.out.println("收到请求:"+seq);
+        final int seq = counter.getAndIncrement();
+        logger.info("收到请求:{}", seq);
         final AsyncContext context = req.startAsync();
         context.setTimeout(10*1000);
         //1.开启异步线程
@@ -36,18 +40,37 @@ public class DemoServlet extends HttpServlet {
             @Override
             public void run() {
 
-                sleep(2000);
-
-                context.complete();
+                int time = RandomUtils.genRandom(5000);
+                logger.info("请求seq:{} 休眠{} ms", seq, time);
+                try {
+                    sleep(time);
+                    logger.info("请求seq:{}休眠结束，返回结果", seq);
+                    String result = String.format("request seq:%s success", seq);
+                    context.getResponse().getWriter().write(result);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                } finally {
+                    context.complete();
+                }
             }
         });
     }
+
+    private void sleep(long millis) throws InterruptedException {
+        Thread.sleep(millis);
+    }
 }
+
 ```
 
 2. 不采用线程池
 ```
+/**
+ * @author Ricky Fung
+ */
+@WebServlet(urlPatterns = "/foo", asyncSupported = true)
 public class FooServlet extends HttpServlet {
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
     private final AtomicInteger counter = new AtomicInteger(1);
 
     @Override
@@ -57,8 +80,8 @@ public class FooServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        int seq = counter.getAndIncrement();
-        System.out.println("收到请求:"+seq);
+        final int seq = counter.getAndIncrement();
+        logger.info("收到请求:{}", seq);
         final AsyncContext context = req.startAsync();
         context.setTimeout(10*1000);
         //1.开启异步线程
@@ -66,12 +89,27 @@ public class FooServlet extends HttpServlet {
             @Override
             public void run() {
 
-                sleep(2000);
-                context.complete();
+                int time = (int) (Math.random() * 5000);
+                logger.info("请求seq:{} 休眠{} ms", seq, time);
+                try {
+                    sleep(time);
+                    logger.info("请求seq:{} 休眠结束，返回结果", seq);
+                    context.getResponse().getWriter().write("success "+seq);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                } finally {
+                    context.complete();
+                }
+
             }
         });
     }
+
+    private void sleep(long millis) throws InterruptedException {
+        Thread.sleep(millis);
+    }
 }
+
 ```
 
 web.xml
@@ -82,11 +120,12 @@ web.xml
 		 http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd"
          version="3.1">
 
-    <display-name>Servlet 3.1 Demo</display-name>
+    <display-name>servlet3x feature demo</display-name>
 
     <filter>
         <filter-name>characterEncodingFilter</filter-name>
         <filter-class>com.mindflow.servlet3.demo.filter.CharacterEncodingFilter</filter-class>
+        <async-supported>true</async-supported>
         <init-param>
             <param-name>encoding</param-name>
             <param-value>UTF-8</param-value>
@@ -104,25 +143,20 @@ web.xml
     <servlet>
         <servlet-name>DemoServlet</servlet-name>
         <servlet-class>com.mindflow.servlet3.demo.servlet.DemoServlet</servlet-class>
-    </servlet>
-    <servlet>
-        <servlet-name>FooServlet</servlet-name>
-        <servlet-class>com.mindflow.servlet3.demo.servlet.FooServlet</servlet-class>
+        <async-supported>true</async-supported>
     </servlet>
 
     <servlet-mapping>
         <servlet-name>DemoServlet</servlet-name>
         <url-pattern>/demo</url-pattern>
     </servlet-mapping>
-    <servlet-mapping>
-        <servlet-name>FooServlet</servlet-name>
-        <url-pattern>/foo</url-pattern>
-    </servlet-mapping>
-    
+
     <welcome-file-list>
         <welcome-file>index.jsp</welcome-file>
     </welcome-file-list>
 </web-app>
+
 ```
 
-
+## 源码
+[servlet3x-feature-demo](https://github.com/TiFG/springmvc-tutorials/tree/master/servlet3x-feature-demo)
