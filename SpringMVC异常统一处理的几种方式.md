@@ -117,6 +117,15 @@ public class RestResponseEntityExceptionHandler extends
 }
 ```
 
+ValidationException如下：
+```
+public class ValidationException extends RuntimeException {
+    public ValidationException(String message){
+        super(message);
+    }
+}
+```
+
 ## 4. 使用HandlerExceptionResolver
 
 ```
