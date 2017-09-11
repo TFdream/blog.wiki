@@ -100,7 +100,7 @@ spring.xml
         <property name="connectTimeout" value="3000" />
         <property name="writeTimeout" value="3000" />
         <property name="readTimeout" value="3000" />
-        <property name="proxyAddr" value="" />
-        <property name="proxyPort" value="" />
+        <property name="proxyAddr" value="192.168.1.1" />
+        <property name="proxyPort" value="80" />
     </bean>
 ```
