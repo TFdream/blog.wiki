@@ -31,7 +31,7 @@ public class OkHttpClientFactoryBean implements FactoryBean<OkHttpClient>, Dispo
     private long connectTimeout;
     private long readTimeout;
     private long writeTimeout;
-    private String proxyAddr;
+    private String proxyHost;
     private Integer proxyPort;
 
     private OkHttpClient client;
@@ -42,7 +42,7 @@ public class OkHttpClientFactoryBean implements FactoryBean<OkHttpClient>, Dispo
         logger.info("okhttp init connectTimeout:{}, readTimeout:{}, writeTimeout:{}, proxyAddr:{}, proxyPort:{}",
                 connectTimeout, readTimeout, writeTimeout, proxyPort);
 
-        Proxy proxy = new Proxy(Proxy.Type.HTTP, new InetSocketAddress(proxyAddr, proxyPort));
+        Proxy proxy = new Proxy(Proxy.Type.HTTP, new InetSocketAddress(proxyHost, proxyPort));
         client = new OkHttpClient.Builder()
                 .connectTimeout(connectTimeout, TimeUnit.MILLISECONDS)
                 .readTimeout(readTimeout, TimeUnit.MILLISECONDS)
@@ -83,12 +83,12 @@ public class OkHttpClientFactoryBean implements FactoryBean<OkHttpClient>, Dispo
         this.writeTimeout = writeTimeout;
     }
 
-    public void setProxyAddr(String proxyAddr) {
-        this.proxyAddr = proxyAddr;
-    }
-
     public void setProxyPort(Integer proxyPort) {
         this.proxyPort = proxyPort;
+    }
+
+    public void setProxyHost(String proxyHost) {
+        this.proxyHost = proxyHost;
     }
 }
 ```
@@ -100,7 +100,7 @@ spring.xml
         <property name="connectTimeout" value="3000" />
         <property name="writeTimeout" value="3000" />
         <property name="readTimeout" value="3000" />
-        <property name="proxyAddr" value="192.168.1.1" />
+        <property name="proxyHost" value="192.168.1.1" />
         <property name="proxyPort" value="80" />
     </bean>
 ```
