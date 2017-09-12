@@ -38,10 +38,10 @@ Tomcat8.5 conf/server.xml
       </Realm>
 
       <Host name="localhost"  appBase="webapps"
-            unpackWARs="true" autoDeploy="true">
+            unpackWARs="true" deployOnStartup="false" autoDeploy="false">
 
         <!--修改Tomcat默认web项目-->
-        <Context path="" docBase="xbd-as-node" reloadable="true" crossContext="true" />  
+        <Context path="" docBase="/app/demo" reloadable="true" />  
 		
         <Valve className="org.apache.catalina.valves.AccessLogValve" directory="logs"
                prefix="localhost_access_log" suffix=".txt"
@@ -52,4 +52,6 @@ Tomcat8.5 conf/server.xml
   </Service>
 </Server>
 ```
+
+Host节点记得加上``` deployOnStartup="false" autoDeploy="false" ``` 配置，否则Tomcat会加载应用中的web.xml两次(即 Spring Root WebApplicationContext 会被加载两次)。
 
