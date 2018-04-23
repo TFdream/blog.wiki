@@ -78,3 +78,30 @@ public class IpUtils {
     }
 }
 ```
+
+测试代码：
+```
+/**
+ * @author Ricky Fung<br/>
+ * Created on 2018-04-23<br/>
+ */
+public class AppTest {
+
+    @Test
+    public void testLongIp() {
+        String ip = "226.141.128.255";
+        long intIp = IpUtils.ip2Long(ip);
+        System.out.println(intIp);
+
+        System.out.println(IpUtils.long2Ip(intIp));
+    }
+
+    @Test
+    public void testIntIp() {
+        String ip = "226.141.10.255";
+        int intIp = IpUtils.ip2Int(ip);
+        System.out.println(intIp);
+        System.out.println(IpUtils.int2Ip(intIp));
+    }
+}
+```
