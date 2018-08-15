@@ -2,7 +2,7 @@ Quartz cron 表达式的格式十分类似于 UNIX cron 格式，但还是有少
 ## Cron Expressions
 cron的表达式被用来配置CronTrigger实例。 cron的表达式是字符串，实际上是由七子表达式，描述个别细节的时间表。这些子表达式是分开的空白，代表：<br>
 
-| level | 含义 |
+| 位置 | 含义 |
 |---|----|
 | 1 | Seconds |
 | 2 | Minutes |
