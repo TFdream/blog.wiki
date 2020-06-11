@@ -36,7 +36,7 @@
 
 ## Others
 * 一线互联网公司技术职级
-    * [阿里巴巴](https://github.com/TFdream/blog/wiki/1st_Group_Tech_Title)
+    * [阿里巴巴](https://github.com/TFdream/blog/wiki/Alibaba_Tech_Title)
     * [腾讯](https://github.com/TFdream/blog/wiki/1st_Group_Tech_Title)
     * [百度](https://github.com/TFdream/blog/wiki/1st_Group_Tech_Title)
     * [美团](https://github.com/TFdream/blog/wiki/1st_Group_Tech_Title)
