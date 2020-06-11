@@ -39,7 +39,7 @@
     * [阿里巴巴](https://github.com/TFdream/blog/wiki/Alibaba_Tech_Title)
     * [腾讯](https://github.com/TFdream/blog/wiki/Tencent_Tech_Title)
     * [百度](https://github.com/TFdream/blog/wiki/Baidu_Tech_Title)
-    * [字节跳动 / 今日头条](https://github.com/TFdream/blog/wiki/ByteDance_Tech_Title)
+    * [字节跳动](https://github.com/TFdream/blog/wiki/ByteDance_Tech_Title)
     * [美团](https://github.com/TFdream/blog/wiki/Meituan_Tech_Title)
     * [京东](https://github.com/TFdream/blog/wiki/JD_Tech_Title)
     * [滴滴](https://github.com/TFdream/blog/wiki/Didi_Tech_Title)
