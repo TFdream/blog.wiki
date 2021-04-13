@@ -1,33 +1,55 @@
 ## Java基础篇
-* [Chapter 1]()
-    * [Chapter 1.1]()
-    * [Chapter 1.2]()
+* [基础协议]()
+    * [TCP/IP协议]()
+    * [TCP三次握手]()
+    * [HTTP / HTTPS]()
+* [IO相关]()
+    * [五种IO模型]()
+    * [多路复用]()
+    * [Netty]()
+
+* [集合]()
+    * [ArrayList、LinkedList]()
+    * [HashMap实现原理]()
+    * [ConcurrentHashMap实现原理]()
 
 ## Java进阶篇
-* [Chapter 1]()
-    * [Chapter 1.1]()
-    * [Chapter 1.2]()
-
-## 开源中间件
-* [RPC]()
-    * [Chapter 1.1]()
-    * [Chapter 1.2]()
-* [MQ消息]()
-    * [Chapter 1.1]()
-    * [Chapter 1.2]()
+* [多线程与并发编程]()
+    * [线程的状态转换]()
+    * [synchronized原理、重量级锁、轻量级、偏向锁]()
+    * [Lock、AQS]()
+    * [volatile原理]()
+    * [AtomicXXX 实现原理]()
+    * [Semaphore、CountDownLatch、CyclicBarrier]()
+    * [ThreadLocal原理]()
+    * [线程池]()
+* [深入JVM]()
+    * [JVM运行时内存布局]()
+    * [JVM类加载机制]()
+    * [JVM垃圾回收机制]()
+    * [JVM垃圾回收算法]()
+    * [JVM垃圾回收器]()
+    * [JVM性能监控工具]()
+* [高并发基石 - 缓存]()
+    * [redis常用数据结构]()
+    * [redis内存淘汰策略]()
+    * [缓存击穿、雪崩、穿透]()
+    * [持久化、哨兵、集群高可用]()
+    * [分布式锁、双写一致性]()
+    * [bigkey、热点key]()
+* [数据库]()
+    * [MySQL]()
+* [搜索引擎]()
+    * [Elasticsearch]()
+    * [Canal]()
 
 ## 微服务
-* [Spring Boot]()
-    * [Chapter 1.1]()
-    * [Chapter 1.2]()
-* [Netflix OSS]()
-    * [Eureka]()
-    * [Ribbon]()
-    * [Zuul]()
-    * [Hystrix]()
-    * [Feign]()
-* [微服务架构]()
-    * [微服务架构](https://www.cnblogs.com/imyalost/p/6792724.html)
+### 注册中心
+
+### 配置中心
+
+### 分库分表实践
+* [一文读懂分库分表的技术演进（最佳实践）](https://mp.weixin.qq.com/s/79opEOVqODjOIIFnMBylog)
 
 ## 领域建模
 * 书籍
