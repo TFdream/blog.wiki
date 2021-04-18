@@ -11,6 +11,7 @@
     * [ArrayList、LinkedList]()
     * [HashMap实现原理]()
     * [ConcurrentHashMap实现原理]()
+    * [为什么ConcurrentHashMap的读操作不需要加锁？](https://juejin.cn/post/6844903678491492359)
 
 ## Java进阶篇
 * [多线程与并发编程]()
