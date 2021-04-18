@@ -25,7 +25,7 @@
     * [ThreadLocal原理]()
     * [线程池]()
 * [深入JVM]()
-    * [JVM运行时内存布局]()
+    * [JVM运行时内存布局](https://github.com/TFdream/blog/blob/master/contents/JVM/jvm_space.md)
     * [JVM类加载机制]()
     * [JVM垃圾回收机制]()
     * [JVM垃圾回收算法]()
