@@ -134,3 +134,6 @@ get操作可以无锁是由于Node的元素val和指针next是用volatile修饰�
         }
 ```
 
+既然volatile修饰数组对get操作没有效果那加在数组上的volatile的目的是什么呢？
+> 其实就是为了使得Node数组在扩容的时候对其他线程具有可见性而加的volatile
+
