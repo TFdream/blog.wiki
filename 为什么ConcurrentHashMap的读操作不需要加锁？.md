@@ -137,3 +137,10 @@ get操作可以无锁是由于Node的元素val和指针next是用volatile修饰�
 既然volatile修饰数组对get操作没有效果那加在数组上的volatile的目的是什么呢？
 > 其实就是为了使得Node数组在扩容的时候对其他线程具有可见性而加的volatile
 
+## 总结
+* 在1.8中ConcurrentHashMap的get操作全程不需要加锁，这也是它比其他并发集合比如hashtable、用Collections.synchronizedMap()包装的hashmap;安全效率高的原因之一。
+* **get操作全程不需要加锁是因为Node的成员val是用volatile修饰的**，和table数组用volatile修饰没有关系。
+* table数组用volatile修饰主要是保证在数组扩容的时候保证可见性。
+    
+  
+
