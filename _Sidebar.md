@@ -46,8 +46,8 @@
 * [搜索引擎]()
     * [什么是倒排索引]()
     * [Elasticsearch]()
-        * [Elasticsearch 写入文档流程]()
-        * [Elasticsearch 检索文档流程]()
+        * [Elasticsearch 写入文档流程](https://github.com/TFdream/Elasticsearch-learning/issues/24)
+        * [Elasticsearch 搜索文档流程](https://github.com/TFdream/Elasticsearch-learning/issues/25)
     * [Canal]()
 
 ## 微服务
