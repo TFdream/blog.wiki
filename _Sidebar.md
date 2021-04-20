@@ -44,7 +44,10 @@
 * [数据库]()
     * [MySQL]()
 * [搜索引擎]()
+    * [什么是倒排索引]()
     * [Elasticsearch]()
+        * [Elasticsearch 写入文档流程]()
+        * [Elasticsearch 检索文档流程]()
     * [Canal]()
 
 ## 微服务
