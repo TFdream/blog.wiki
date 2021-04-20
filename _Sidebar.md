@@ -48,7 +48,8 @@
     * [Elasticsearch]()
         * [Elasticsearch 写入文档流程](https://github.com/TFdream/Elasticsearch-learning/issues/24)
         * [Elasticsearch 搜索文档流程](https://github.com/TFdream/Elasticsearch-learning/issues/25)
-    * [Canal]()
+        * [Elasticsearch 性能优化](https://github.com/TFdream/Elasticsearch-learning/issues/26)
+* [Canal]()
 
 ## 微服务
 ### 注册中心
