@@ -15,7 +15,7 @@
 
 ## Java进阶篇
 * [多线程与并发编程]()
-    * [线程的状态转换]()
+    * [线程的状态转换](https://github.com/TFdream/blog/blob/master/contents/Concurrent/Thread_Lifecycle.md)
     * [synchronized原理、重量级锁、轻量级、偏向锁]()
     * [Lock、AQS、StampedLock]()
     * [volatile原理]()
