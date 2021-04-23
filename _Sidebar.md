@@ -26,6 +26,7 @@
     * [线程池](https://tech.meituan.com/2020/04/02/java-pooling-pratice-in-meituan.html)
 * [深入JVM]()
     * [JVM运行时内存布局](https://github.com/TFdream/blog/blob/master/contents/JVM/jvm_space.md)
+    * [Java对象内存布局](https://github.com/TFdream/jvm-learning/blob/main/content/jvm_object_layout.md)
     * [JVM类加载机制](https://github.com/TFdream/blog/blob/master/contents/JVM/jvm_classloader.md)
     * [JMM内存模型](https://github.com/TFdream/blog/blob/master/contents/JVM/jmm_model.md)
     * [JVM垃圾回收机制]()
