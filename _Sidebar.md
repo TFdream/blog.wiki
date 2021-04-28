@@ -46,7 +46,7 @@
 * [数据库]()
     * [MySQL]()
 * [搜索引擎]()
-    * [什么是倒排索引]()
+    * [什么是倒排索引](https://github.com/TFdream/Elasticsearch-learning/blob/master/inverted_index.md)
     * [Elasticsearch]()
         * [Elasticsearch 写入文档流程](https://github.com/TFdream/Elasticsearch-learning/issues/24)
         * [Elasticsearch 搜索文档流程](https://github.com/TFdream/Elasticsearch-learning/issues/25)
